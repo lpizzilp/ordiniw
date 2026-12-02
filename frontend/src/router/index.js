@@ -17,6 +17,8 @@ import Contaprezzi from "@/pages/Contaprezzi.vue";
 import Errori from "@/admin/pages/Errori.vue";
 import Cashboard from "@/cassiere/pages/Cashboard.vue";
 import Cassa from "@/cassiere/pages/Cassa.vue";
+import Homecameriere from "@/cameriere/homecameriere.vue";
+import Checkoutcameriere from "@/cameriere/checkoutcameriere.vue";
 import QuickViewCasse from "@/cassiere/pages/QuickViewCasse.vue";
 
 
@@ -129,6 +131,16 @@ const routes = [
     path: "/cassiere/cassa",
     name: "Cassa",
     component: Cassa,
+  },
+  {
+    path: "/cameriere/homecameriere",
+    name: "homecameriere",
+    component: Homecameriere,
+  },
+  {
+    path: "/cameriere/checkoutcameriere",
+    name: "checkoutcameriere",
+    component: Checkoutcameriere,
   },
   {
     path: '/:pathMatch(.*)*',

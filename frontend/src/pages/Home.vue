@@ -83,7 +83,7 @@ import QuickViewHome from "@/components/QuickViewHome.vue";
 import sevenSegmentDisplay from "@/components/seven-segment-display.vue";
 
 export default {
-    name: "Home",
+    name: "homecameriere",
     inject: ["eventBus"],
 
     data() {

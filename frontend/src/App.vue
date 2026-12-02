@@ -9,6 +9,7 @@
                 </div>
             </div>
         </div>
+
         <div v-else-if="IsCassiere">
             <QuickViewLogin v-if="userCassa == null || userCassa == ''" /> 
             <CassaBarra/>  
@@ -18,6 +19,7 @@
                 </div>
             </div>
         </div>
+
         <div v-else>
             <NavBar />
 
@@ -28,6 +30,7 @@
             </div>
             <FooterComponent />
         </div>
+        
     </div>
 </template>
 

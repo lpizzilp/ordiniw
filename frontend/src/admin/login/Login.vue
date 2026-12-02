@@ -98,18 +98,22 @@ export default {
             }
             if (Adminuser.data.length == 0) {
                 this.matchUser = null
-            } else if (Adminuser.data.authlevel != 0) {
+            } else if (Adminuser.data.confirmed) {
                 if (Adminuser.data.user_password === this.loginObj.pass) {
                     Adminuser.data.user_password = "";
                     sessionStorage.setItem('AdminSagraId',Adminuser.data.id_sagra );
-                    if (sessionStorage.getItem('AdminSagraId') != null || sessionStorage.getItem('AdminSagraId') != undefined || sessionStorage.getItem('AdminSagraId') != "") {
-                        this.matchUser = true
-                        let data = {
-                            mode: 'info',
-                            arg: 'Accesso pannello di controllo di ' + Adminuser.data.user_name
+                    if(Adminuser.data.authlevel == 0 || Adminuser.data.authlevel == 1){
+                        if (sessionStorage.getItem('AdminSagraId')) {
+                            this.matchUser = true
+                            let data = {
+                                mode: 'info',
+                                arg: 'Accesso pannello di controllo di ' + Adminuser.data.user_name
+                            }
+                            sessionStorage.setItem("User", Adminuser.data.user_name)
+                            axios.post('/log', data)
                         }
-                        sessionStorage.setItem("User", Adminuser.data.user_name)
-                        axios.post('/log', data)
+                    } else if (Adminuser.data.authlevel == 2) {
+                        this.matchUser = "cameriere"
                     }
                 } else {
                     this.matchUser = false
@@ -146,6 +150,15 @@ export default {
 
                     case null:
                         this.errors.push("Utente non registrato!")
+                        break;
+                    
+                    case "cameriere":
+                        this.$router.push({
+                            name: 'homecameriere',
+                            query: {
+                                email: this.loginObj.email
+                            }
+                        });
                         break;
                 }
             }

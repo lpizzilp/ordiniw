@@ -163,12 +163,17 @@ export default {
         let repartotype = ""
         let flgartprenotabile = "0"
         let flgvariante = "0"
+        let comprimi = false
         let Ordertype = sessionStorage.getItem('TipoOrdine')
         let flgMenu = sessionStorage.getItem('SagraBottoni').split("µ")
         switch (sessionStorage.getItem('filtro')) {
             case 'PRE':
                 flgartprenotabile = "1"
                 flgvariante = "1"
+                break;
+            case 'CAM':
+                    comprimi = true
+                    repartotype = ""
                 break;
             default:
                 sessionStorage.getItem('filtro') ? repartotype = sessionStorage.getItem('filtro') : repartotype = ""
@@ -181,7 +186,7 @@ export default {
             matchUser: undefined,
             setqty: false,
             Prenotazione: flgartprenotabile,
-            Compress: false,
+            Compress: comprimi,
             QtyDisponibile: [],
 
             sendId: null,
@@ -647,6 +652,7 @@ export default {
         async goToCart() {
             await this.syncCartToDatabase();
             this.scrollToTop();
+            console.log("Navigating to /cart");
             this.$router.push('/cart');
         },
  

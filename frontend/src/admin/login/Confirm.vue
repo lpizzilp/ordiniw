@@ -44,8 +44,11 @@
                 <div class="form-group">
                     <label for="uauthlevel">Autorizzazione:
                     </label>
-                    <input type="number" name="uauthlevel" :placeholder="ConfirmObj.authlevel" id="uauthlevel"
-                        class="form-control" min="0" max="9" v-model="ConfirmObj.authlevel" />
+                    <select name="uauthlevel" style="padding: 0.6rem 1.2rem; min-height: 4.5rem; box-sizing: border-box;" id="uauthLevel" class="form-control" v-model="ConfirmObj.authlevel">
+                        <option value="0">Amministratore</option>
+                        <option value="1">Utente</option>
+                        <option value="2">Cameriere</option>
+                    </select>
                 </div>
 
                 <div class="form-group">
@@ -141,8 +144,8 @@ export default {
             }
 
             // Authlevel
-            if (!/[0-9]{1}$/.test(this.ConfirmObj.authlevel)) {
-                this.errors.push("L'autorizzazione deve essere un numero");
+            if (!this.ConfirmObj.authlevel) {
+                this.errors.push("L'autorizzazione è obbligatoria");
                 this.scrollToTop();
             }
         },
@@ -151,9 +154,10 @@ export default {
             let data = {
                 conferma: false,
                 admin_email: this.ConfirmObj.email,
+                admin_authlevel: this.ConfirmObj.authlevel == 0 ? "Amministratore" : this.ConfirmObj.authlevel == 1 ? "Utente" : "Cameriere",
                 sagra_link: "http://" + window.location.hostname.toString()
             }
-            await axios.delete("/users/delete/" + this.ConfirmObj.email)
+            await axios.delete("/users/delete/" + this.ConfirmObj.email + "/" + parametriObj.id);
             axios.post("/mail/confirm/", data)
             this.QuickView_ute = false
             this.showQuickVue = true
@@ -165,36 +169,33 @@ export default {
                 e.preventDefault();
             } else {
                 e.preventDefault();
-                if (this.ConfirmObj.authlevel <= 0) {
-                    e.preventDefault();
-                    this.handereject();
-
-                } else {
-                    for (let i = 0; i < this.descsagre.length; i++) {
-                        if (this.descsagre[i] == this.ConfirmObj.id_sagra) {
-                            this.ConfirmObj.id_sagra = this.idsagre[i]
-                            break;
-                        }
-
+                for (let i = 0; i < this.descsagre.length; i++) {
+                    if (this.descsagre[i] == this.ConfirmObj.id_sagra) {
+                        this.ConfirmObj.id_sagra = this.idsagre[i]
+                        break;
                     }
-                    let data = {
-                        user_email: this.ConfirmObj.email,
-                        id_sagra: this.ConfirmObj.id_sagra,
-                        authlevel: this.ConfirmObj.authlevel,
-                    }
-                    await axios.put("/users/update/", data);
 
-                    data = {
-                        conferma: true,
-                        admin_link: "http://" + window.location.hostname.toString() + "/login",
-                        admin_email: this.ConfirmObj.email,
-                        admin_password: this.ConfirmObj.pass,
-                        sagra_link: "http://" + window.location.hostname.toString()
-                    }
-                    axios.post("/mail/confirm/", data)
-                    this.QuickView_ute = true
-                    this.showQuickVue = true
                 }
+                let data = {
+                    user_email: this.ConfirmObj.email,
+                    id_sagra: this.ConfirmObj.id_sagra,
+                    authlevel: this.ConfirmObj.authlevel,
+                    confirmed: true
+                }
+                console.log(data)
+                await axios.put("/users/update/", data);
+
+                data = {
+                    conferma: true,
+                    admin_link: "http://" + window.location.hostname.toString() + "/login",
+                    admin_email: this.ConfirmObj.email,
+                    admin_password: this.ConfirmObj.pass,
+                    sagra_link: "http://" + window.location.hostname.toString(),
+                    admin_authlevel: this.ConfirmObj.authlevel == 0 ? "Amministratore" : this.ConfirmObj.authlevel == 1 ? "Utente" : "Cameriere",
+                }
+                axios.post("/mail/confirm/", data)
+                this.QuickView_ute = true
+                this.showQuickVue = true
             }
         },
     },

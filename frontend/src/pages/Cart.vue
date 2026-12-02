@@ -365,7 +365,11 @@ export default {
 
             this.cartItem = [];
             this.mergedFoods.item_qty = [];
-            this.$router.push("/checkout");
+            if (sessionStorage.getItem('filtro') === "CAM") {
+                this.$router.push("/cameriere/checkoutcameriere");
+            } else {
+                this.$router.push("/checkout");
+            }
         },
 
         async getAllCartItem() {

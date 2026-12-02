@@ -81,7 +81,8 @@ export default {
             Ute: sessionStorage.getItem('MatchUser'),
             type: sessionStorage.getItem('filtro') == 'PRE' ? sessionStorage.getItem('filtro') : sessionStorage.getItem('TipoOrdine'),
             Quickerrore: false,
-            buttonDisabled: false
+            buttonDisabled: false,
+            isCam: sessionStorage.getItem('filtro') === 'CAM',
         };
     },
 

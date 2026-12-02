@@ -95,7 +95,7 @@ export const Emailregistrazione = (data, result) => {
     var emailText = ""
     emailText = `<div style=" whidth: 90%; padding-left:4px; padding-right:4px; background-color: #f5f5f5; padding-top: 5px; padding-botton: 5px; border-radius: 10px">
             <p style="text-align:center; font-family: 'Satisfy', cursive; font-size:25px; color:#27ae60;">Richiesta registrazione</p>
-            <p style="text-align: center; font-size:16px;">Un nuovo utente ha richiesto l'accesso come amministratore.<br>Controlla le informazioni e conferma l'utente</p>
+            <p style="text-align: center; font-size:16px;">Un nuovo utente ha richiesto l'accesso come `+ data.admin_authlevel + `.<br>Controlla le informazioni e conferma l'utente</p>
             <hr style="border: 2px dashed #27ae60;">
         </div>
         <div style=" whidth: 90%; padding-left:4px; padding-right:4px; background-color: #fff; padding-top: 8px; padding-botton: 8px; border-left: 2px dashed #27ae60; border-right:  2px dashed #27ae60;">
@@ -106,6 +106,7 @@ export const Emailregistrazione = (data, result) => {
                     <li style="padding: 5px 10px; list-style-type: square; color: black; font-size:16px;">Email: `+ data.admin_email + `<li>
                     <li style="padding: 5px 10px; list-style-type: square; color: black; font-size:16px;">Password: `+ data.admin_password + `<li>
                     <li style="padding: 5px 10px; list-style-type: square; color: black; font-size:16px;">Sagra: `+ data.admin_sagra + `<li>
+                    <li style="padding: 5px 10px; list-style-type: square; color: black; font-size:16px;">Livello di autenticazione: `+ data.admin_authlevel + `<li>
                 </ul>
                 <p style="margin-top:5px;">ㅤ</p>
                 <a href="` + data.confirm_link + `" style="padding: 10px 5px; item-aling: center; font-size: 16px; color: #fff; background: #27ae60; border-radius: 10px;">Conferma l'utente</a>
@@ -117,7 +118,7 @@ export const Emailregistrazione = (data, result) => {
         </div>`;
 
     mailOptions.to = adminemail
-    mailOptions.subject = "Richiesta accesso come amministratore"
+    mailOptions.subject = "Richiesta accesso come " + data.admin_authlevel
     mailOptions.html = emailText
 
     transporter.sendMail(mailOptions, function (error, info) {
@@ -133,7 +134,7 @@ export const Emailregistrazione = (data, result) => {
 
     emailText = `<div style=" whidth: 90%; padding-left:4px; padding-right:4px; background-color: #f5f5f5; padding-top: 5px; padding-botton: 5px; border-radius: 10px">
             <p style="text-align:center; font-family: 'Satisfy', cursive; font-size:25px; color:#27ae60;">Info registrazione</p>
-            <p style="text-align: left; font-size:16px;">Buongiorno nuovo amministratore,<br>Ti abbiamo inviato questa email per informarti che l'utente da te creato non è ancora attivo e per essere utilizzato dovrà essere confermato da noi.<br><br>Ti preghiamo di attendere un ulteriore email dove ti informeremo che il tuo utente è stato attivato.</p>
+            <p style="text-align: left; font-size:16px;">Buongiorno nuovo ` + data.admin_authlevel + `,<br>Ti abbiamo inviato questa email per informarti che l'utente da te creato non è ancora attivo e per essere utilizzato dovrà essere confermato da noi.<br><br>Ti preghiamo di attendere un ulteriore email dove ti informeremo che il tuo utente è stato attivato.</p>
             <hr style="border: 2px dashed #27ae60;">
             </div>
             <div style=" whidth: 90%; padding-left:4px; padding-right:4px; background-color: #fff; padding-top: 8px; padding-botton: 8px; border-left: 2px dashed #27ae60; border-right:  2px dashed #27ae60;">
@@ -144,6 +145,7 @@ export const Emailregistrazione = (data, result) => {
                     <li style="padding: 5px 10px; list-style-type: square; color: black; font-size:16px;">Email: `+ data.admin_email + `<li>
                     <li style="padding: 5px 10px; list-style-type: square; color: black; font-size:16px;">Password: `+ data.admin_password + `<li>
                     <li style="padding: 5px 10px; list-style-type: square; color: black; font-size:16px;">Sagra: `+ data.admin_sagra + `<li>
+                    <li style="padding: 5px 10px; list-style-type: square; color: black; font-size:16px;">Livello di autenticazione: `+ data.admin_authlevel + `<li>
                 </ul>
         </div>
         <div style=" whidth: 90%; padding-left:4px; padding-right:4px; background-color: #f5f5f5; padding-botton: 8px; border-radius: 10px">
@@ -175,7 +177,7 @@ export const EmailConf = (data, result) => {
     if (data.conferma == true) {
         emailText = `<div style=" whidth: 90%; padding-left:4px; padding-right:4px; background-color: #f5f5f5; padding-top: 5px; padding-botton: 5px; border-radius: 10px">
         <p style="text-align:center; font-family: 'Satisfy', cursive; font-size:25px; color:#27ae60;">Benvenuto</p>
-        <p style="text-align: left; font-size:16px;">Buongiorno nuovo amministratore,<br>Ti abbiamo inviato questa email per informarti che il tuo utente è appena stato confermato, quindi potrai cominciare ad utilizzarlo andando alla pagina<a href=` + data.admin_link + `> ordini.esagra.it/login</a>.</p>
+        <p style="text-align: left; font-size:16px;">Buongiorno nuovo ` + data.admin_authlevel + `,<br>Ti abbiamo inviato questa email per informarti che il tuo utente è appena stato confermato, quindi potrai cominciare ad utilizzarlo andando alla pagina<a href=` + data.admin_link + `> ordini.esagra.it/login</a>.</p>
         <hr style="border: 2px dashed #27ae60;">
         </div>
         <div style=" whidth: 90%; padding-left:4px; padding-right:4px; background-color: #fff; padding-top: 8px; padding-botton: 8px; border-left: 2px dashed #27ae60; border-right:  2px dashed #27ae60;">
@@ -193,14 +195,14 @@ export const EmailConf = (data, result) => {
     } else {
         emailText = `<div style=" whidth: 90%; padding-left:4px; padding-right:4px; background-color: #f5f5f5; padding-top: 5px; padding-botton: 5px; border-radius: 10px">
             <p style="text-align:center; font-family: 'Satisfy', cursive; font-size:25px; color:#27ae60;">Ci dispiace</p>
-            <p style="text-align: left; font-size:16px;">Buongiorno gentile utente,<br>la tua registrazione come amministratore non è stata accettata, di conseguenza non potra accedere all'area di amministrazione</p>
+            <p style="text-align: left; font-size:16px;">Buongiorno gentile utente,<br>la tua registrazione come ` + data.admin_authlevel + ` non è stata accettata, di conseguenza non potra accedere all'area di amministrazione</p>
             <hr style="border: 2px dashed #27ae60;">
             <p style="text-align: left; font-size:16px;">Questa email inviata da <a href="` + data.sagra_link + `">ordini.esagra.it</a><br><br>Se credi sia stato un errore prova a effettuare nuovamente la registrazione.</p>
         </div>`;
     }
 
     mailOptions.to = data.admin_email
-    mailOptions.subject = "Info amministratore ordini.esagra.it"
+    mailOptions.subject = "Info " + data.admin_authlevel + " ordini.esagra.it"
     mailOptions.html = emailText
 
     transporter.sendMail(mailOptions, function (error, info) {

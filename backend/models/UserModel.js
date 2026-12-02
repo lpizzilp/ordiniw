@@ -41,8 +41,8 @@ export const insertUser = (data, result) => {
 // update authlevel
 export const updateauthlevel  = (data, result) => {
     db.query(
-        "UPDATE `user` SET authlevel = ? WHERE id_sagra = ? AND user_email = ?",
-        [data.authlevel, data.id_sagra, data.user_email],
+        "UPDATE `user` SET authlevel = ?, confirmed = ? WHERE id_sagra = ? AND user_email = ?",
+        [data.authlevel, data.confirmed, data.id_sagra, data.user_email],
         (err, results) => {
             if (err) {
                 console.log(err);

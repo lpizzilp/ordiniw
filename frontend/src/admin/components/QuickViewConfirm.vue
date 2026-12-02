@@ -2,7 +2,7 @@
     <div v-if="Ute === true" class="quick-view">
         <div class="quick-view-inner">
             <h2>Utente Confermato</h2><br>
-            <h3>é stata inviata un email al nuovo amministratore per avvisarlo che il suo utente è appena stato confermato
+            <h3>é stata inviata un email per informare che la sua registraizione è stata confermata
                 <slot></slot>
             </h3>
             <RouterLink to="/" class="btn">Continua</RouterLink>
@@ -12,7 +12,7 @@
     <div v-else class="quick-view">
         <div class="quick-view-inner">
             <h2>Utente Rifiutato</h2><br>
-            <h3>è stata inivata un email all'utente per informarlo che non potra usare il suo utente da amministratore
+            <h3>è stata inivata un email per informare che la sua registrazione è stata rifiutata
                 <slot></slot>
             </h3>
             <RouterLink to="/" class="btn">Continua</RouterLink>

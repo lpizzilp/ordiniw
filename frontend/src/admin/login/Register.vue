@@ -43,6 +43,17 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="uAuthLevel">Livello di autenticazione:
+                    </label>
+                    <select name="uAuthLevel" style="padding: 0.6rem 1.2rem; min-height: 4.5rem; box-sizing: border-box;" placeholder="Seleziona il livello di autenticazione" id="uAuthLevel" class="form-control" v-model="registerObj.authlevel">
+                        <option value="0">Amministratore</option>
+                        <option value="1">Utente</option>
+                        <option value="2">Cameriere</option>
+                    </select>
+                    <p class="error-mess" v-if="errorObj.authlevelErr.length > 0">{{ errorObj.authlevelErr[0] }}</p>
+                </div>
+
+                <div class="form-group">
                     <input type="submit" value="Registrati" class="btn" />
                     <p>hai un account? <router-link @click="scrollToTop()" to="/login">login</router-link>
                     </p>
@@ -65,8 +76,8 @@ export default {
 
     data() {
         return {
-            registerObj: { name: "", email: "", pass: "", confirm: "" },
-            errorObj: { nameErr: [], emailErr: [], passErr: [], confirmErr: [] },
+            registerObj: { name: "", email: "", pass: "", confirm: "", authlevel: "0" },
+            errorObj: { nameErr: [], emailErr: [], passErr: [], confirmErr: [], authlevelErr: [] },
             errors: [],
             showQuickVue: false,
             Isuser: true,
@@ -91,6 +102,7 @@ export default {
             this.errorObj.emailErr = [];
             this.errorObj.passErr = [];
             this.errorObj.confirmErr = [];
+            this.errorObj.authlevelErr = [];
             this.errors = [];
         },
 
@@ -144,6 +156,12 @@ export default {
                     this.errors.push('Le password devono essere uguali');
                 }
             }
+
+            //authlevel validate
+            if (!this.registerObj.authlevel) {
+                this.errorObj.authlevelErr.push('Il livello di autenticazione è obbligatorio');
+                this.errors.push('Il livello di autenticazione è obbligatorio');
+            }
             this.scrollToTop();
         },
 
@@ -173,6 +191,7 @@ export default {
                 admin_email: this.registerObj.email,
                 admin_password: this.registerObj.pass,
                 admin_sagra: sessionStorage.getItem('Siglanav'),
+                admin_authlevel: this.registerObj.authlevel == 0 ? "Amministratore" : this.registerObj.authlevel == 1 ? "Utente" : "Cameriere",
                 confirm_link: "http://" + window.location.hostname + "/admin/confirm/?id=" + sessionStorage.getItem('SagraId') + "&email=" + this.registerObj.email
             }
             await axios.post("/mail/registrazione/", data);
@@ -202,7 +221,8 @@ export default {
                             user_password: this.registerObj.pass,
                             id_sagra: sessionStorage.getItem('SagraId'),
                             user_name: this.registerObj.name,
-                            authlevel: "0",
+                            authlevel: this.registerObj.authlevel,
+                            confirmed: false
                         }
                         await axios.post("/users/", data);
                         this.SendMail();

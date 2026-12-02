@@ -1,14 +1,11 @@
 <template>
     <div class="header">
-        <router-link @click="scrollToTop()" to="/" class="logo"><img src="../assets/images/taco-logo.png" alt="" />
+        <button @click="handleNavHeaderClick()" class="logo"><img src="../assets/images/taco-logo.png" alt="" />
             {{ nav_name }}
-        </router-link>
+        </button>
 
         <nav data-html2canvas-ignore class="navbar">
             <router-link @click="scrollToTop()" to="/">Home</router-link>
-            <!--<router-link @click="scrollToTop()" to="/menu">menu</router-link>
-            <router-link @click="scrollToTop()" to="/table">table</router-link>
-            <router-link @click="scrollToTop()" to="/promotions">Serate speciali</router-link>-->
             <router-link @click="scrollToTop()" to="/login">Login</router-link>
         </nav>
 
@@ -18,9 +15,6 @@
             <button v-else-if="!showHamburger" @click="goToCartFromNavbar()" class="cart-button">
                 <div class="fas fa-shopping-cart cart"></div>
             </button>            
-            <!-- <router-link v-else-if="!showHamburger" @click="scrollToTop()" to="cart">
-                <div class="fas fa-shopping-cart cart"></div>
-            </router-link> -->
         </div>
         <div v-else class="icons">
             <div v-if="showHamburger" id="menu-btn" class="fas fa-bars menu-btn" @click="showNav"></div>
@@ -80,8 +74,18 @@ export default {
             this.eventBus.emit("goToCartFromNavbar");
         },
 
+        handleNavHeaderClick: function () {
+            if(sessionStorage.getItem('filtro') == "CAM"){
+               this.$router.push("/cameriere/homecameriere")
+            } else {
+                this.$router.push("/")
+            }
+            this.scrollToTop()
+        },
+
         scrollToTop() {
             window.scrollTo(0, 0);
+            this.handleScroll();
         },
 
         sleep(ms) {
@@ -197,10 +201,18 @@ export default {
 }
 
 .header .logo {
+    background: transparent;
+    border: none;
     font-size: 2.5rem;
     font-weight: bolder;
     color: #130f40;
 }
+.header .logo:focus,
+.header .logo:active {
+    outline: none;
+    box-shadow: none;
+}
+
 
 .header .logo img {
     padding-right: .5rem;
