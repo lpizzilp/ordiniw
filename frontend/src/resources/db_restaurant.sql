@@ -1,4 +1,4 @@
--- db_restaurant.billstatus definition
+-- db_restaurant.billstatus definizione
 
 CREATE TABLE `billstatus` (
   `id_sagra` varchar(5) NOT NULL,
@@ -16,11 +16,13 @@ CREATE TABLE `billstatus` (
   `TipoCassa` varchar(1) DEFAULT NULL,
   `Nominativo` varchar(50) DEFAULT NULL,
   `bill_note` varchar(200) DEFAULT NULL,
-  PRIMARY KEY (`id_sagra`,`bill_id`)
+  `idordinelegacy` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id_sagra`,`bill_id`),
+  UNIQUE KEY `billstatus_unique` (`idordinelegacy`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- db_restaurant.bookstatus definition
+-- db_restaurant.bookstatus definizione
 
 CREATE TABLE `bookstatus` (
   `id_sagra` varchar(5) NOT NULL,
@@ -43,7 +45,7 @@ CREATE TABLE `bookstatus` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- db_restaurant.booktable definition
+-- db_restaurant.booktable definizione
 
 CREATE TABLE `booktable` (
   `id_sagra` varchar(5) NOT NULL,
@@ -58,7 +60,7 @@ CREATE TABLE `booktable` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- db_restaurant.cart definition
+-- db_restaurant.cart definizione
 
 CREATE TABLE `cart` (
   `user_id` varchar(20) NOT NULL,
@@ -68,7 +70,7 @@ CREATE TABLE `cart` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- db_restaurant.catalogo_sagre definition
+-- db_restaurant.catalogo_sagre definizione
 
 CREATE TABLE `catalogo_sagre` (
   `id_sagra` varchar(5) NOT NULL,
@@ -92,7 +94,7 @@ CREATE TABLE `catalogo_sagre` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- db_restaurant.dayslot definition
+-- db_restaurant.dayslot definizione
 
 CREATE TABLE `dayslot` (
   `id_sagra` varchar(5) NOT NULL,
@@ -102,7 +104,7 @@ CREATE TABLE `dayslot` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- db_restaurant.descperiodi definition
+-- db_restaurant.descperiodi definizione
 
 CREATE TABLE `descperiodi` (
   `periodo` varchar(10) NOT NULL,
@@ -111,7 +113,7 @@ CREATE TABLE `descperiodi` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- db_restaurant.errors definition
+-- db_restaurant.errors definizione
 
 CREATE TABLE `errors` (
   `id_sagra` varchar(5) NOT NULL,
@@ -133,7 +135,7 @@ CREATE TABLE `errors` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- db_restaurant.esauriti definition
+-- db_restaurant.esauriti definizione
 
 CREATE TABLE `esauriti` (
   `id_sagra` varchar(5) NOT NULL,
@@ -143,7 +145,7 @@ CREATE TABLE `esauriti` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- db_restaurant.food definition
+-- db_restaurant.food definizione
 
 CREATE TABLE `food` (
   `id_sagra` varchar(5) NOT NULL,
@@ -170,7 +172,7 @@ CREATE TABLE `food` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- db_restaurant.reparti definition
+-- db_restaurant.reparti definizione
 
 CREATE TABLE `reparti` (
   `id_sagra` varchar(5) NOT NULL,
@@ -181,7 +183,7 @@ CREATE TABLE `reparti` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- db_restaurant.timeslot definition
+-- db_restaurant.timeslot definizione
 
 CREATE TABLE `timeslot` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -192,10 +194,10 @@ CREATE TABLE `timeslot` (
   `capacita` int(11) NOT NULL,
   `minPersone` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- db_restaurant.tipicassa definition
+-- db_restaurant.tipicassa definizione
 
 CREATE TABLE `tipicassa` (
   `id_sagra` varchar(5) NOT NULL,
@@ -207,7 +209,7 @@ CREATE TABLE `tipicassa` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- db_restaurant.`user` definition
+-- db_restaurant.`user` definizione
 
 CREATE TABLE `user` (
   `user_id` int(11) NOT NULL AUTO_INCREMENT,
@@ -216,12 +218,13 @@ CREATE TABLE `user` (
   `id_sagra` varchar(5) NOT NULL,
   `user_name` varchar(50) DEFAULT NULL,
   `authlevel` int(1) NOT NULL DEFAULT 0,
+  `confirmed` tinyint(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `user_user_email_IDX` (`user_email`,`id_sagra`) USING BTREE
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- db_restaurant.billdetails definition
+-- db_restaurant.billdetails definizione
 
 CREATE TABLE `billdetails` (
   `id_sagra` varchar(5) NOT NULL,
@@ -233,7 +236,7 @@ CREATE TABLE `billdetails` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- db_restaurant.bookdetails definition
+-- db_restaurant.bookdetails definizione
 
 CREATE TABLE `bookdetails` (
   `id_sagra` varchar(5) NOT NULL,
